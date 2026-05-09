@@ -46,7 +46,7 @@ BUTTERFLY_TINTS = [PETAL_PINK, DUSTY_VIOLET, ROSE_QUARTZ, SOFT_SAGE, WARM_AMBER]
 DENSITY_RATIOS = {
     "Sparse": 0.15,  
     "Medium": 0.30,  
-    "Dense":  0.50,  
+    "Dense":  0.45,  
 }
 
 class AnimatedCell:
@@ -336,7 +336,7 @@ class ButterflyCollector:
         self.root.update_idletasks()
         x = self.root.winfo_x() + self.root.winfo_width()  // 2 - 170
         y = self.root.winfo_y() + self.root.winfo_height() // 2 - 160
-        win.geometry(f"340x320+{x}+{y}")
+        win.geometry(f"340x360+{x}+{y}")
 
         tk.Label(win, text="🌸", font=("Segoe UI Emoji", 36),
                  bg=MORNING_MIST).pack(pady=(18, 0))
@@ -350,10 +350,8 @@ class ButterflyCollector:
                         padx=20, pady=14)
         card.pack(padx=24, fill="x")
 
-        lbl_font  = tkfont.Font(family="Helvetica", size=11)
-        val_font  = tkfont.Font(family="Helvetica", size=11, weight="bold")
-        eff_font  = tkfont.Font(family="Helvetica", size=11, weight="bold")
-        rate_font = tkfont.Font(family="Helvetica", size=11, weight="bold")
+        lbl_font  = tkfont.Font(family="Helvetica", size=10)
+        val_font  = tkfont.Font(family="Helvetica", size=10, weight="bold")
 
         efficiency = (
             round(self.score / self.max_items * 100)
